@@ -15,9 +15,8 @@ export default function Home() {
 
       {/* Hero with scroll-expand */}
       <ScrollExpandHero
-        mediaSrc="https://images.unsplash.com/photo-1579783928621-7a13d66a62d1?auto=format&fit=crop&w=1400&q=80"
+        mediaSrc="/CraftHive.png"
         title="Preserve what your walls deserve"
-        subtitle="Luxury art framing · Museum-grade craft"
         scrollToExpand="Scroll to discover"
       >
         {/* Content revealed after hero expands */}

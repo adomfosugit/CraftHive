@@ -123,42 +123,39 @@ const ScrollExpandHero = ({
                 type="video/mp4"
               />
             </video>
-            <div className="absolute inset-0 bg-gradient-to-b from-ink/60 via-ink/30 to-ink" />
+            <div className="absolute inset-0 bg-gradient-to-b from-ink/60 via-ink/30 to-ink " />
           </motion.div>
 
           <div className="container mx-auto flex flex-col items-center justify-start relative z-10">
             <div className="flex flex-col items-center justify-center w-full h-[100dvh] relative">
               {/* Expanding foreground image */}
-              <div
-                className="absolute z-0 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-2xl overflow-hidden"
-                style={{
-                  width: `${w}px`,
-                  height: `${h}px`,
-                  maxWidth: '95vw',
-                  maxHeight: '88vh',
-                  boxShadow: `0 40px 120px rgba(0,0,0,0.7), 0 0 0 1px rgba(200,162,92,${scrollProgress * 0.3})`,
-                  transition: 'box-shadow 0.3s ease',
-                }}
-              >
-                <Image
-                  src={mediaSrc}
-                  alt={title || 'Hero artwork'}
-                  fill
-                  className="object-cover"
-                  priority
-                />
-                <motion.div
-                  className="absolute inset-0 bg-ink/50 rounded-xl"
-                  animate={{ opacity: 0.6 - scrollProgress * 0.55 }}
-                  transition={{ duration: 0.2 }}
-                />
-                <motion.div
-                  className="absolute inset-0 rounded-xl"
-                  style={{
-                    boxShadow: `inset 0 0 0 ${scrollProgress * 2}px rgba(200,162,92,0.4)`,
-                  }}
-                />
-              </div>
+              {/* Expanding foreground image — hidden at start, reveals with scroll */}
+<div
+  className="absolute z-0 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-2xl overflow-hidden bg-white"
+  style={{
+    width: `${w}px`,
+    height: `${h}px`,
+    maxWidth: '95vw',
+    maxHeight: '88vh',
+    opacity: scrollProgress,
+    boxShadow: `0 40px 120px rgba(0,0,0,0.7), 0 0 0 1px rgba(200,162,92,${scrollProgress * 0.3})`,
+    transition: 'box-shadow 0.3s ease',
+  }}
+>
+  <Image
+    src={mediaSrc}
+    alt={title || 'Hero artwork'}
+    fill
+    className="object-contain bg-white"
+    priority
+  />
+  <motion.div
+    className="absolute inset-0 rounded-xl"
+    style={{
+      boxShadow: `inset 0 0 0 ${scrollProgress * 2}px rgba(200,162,92,0.4)`,
+    }}
+  />
+</div>
 
               {/* Subtitle and scroll hint */}
               <div className="flex flex-col items-center text-center relative z-10 mt-4">
@@ -172,7 +169,7 @@ const ScrollExpandHero = ({
                   </motion.p>
                 )}
                 <motion.p
-                  className="text-ivory-dim font-body text-xs tracking-widest uppercase mt-2"
+                  className="text-red-600 font-body text-xl tracking-widest uppercase mt-2 bg-black p-6 ring-1 ring-red-600"
                   style={{ transform: `translateX(${tx}vw)` }}
                   animate={{ opacity: 1 - scrollProgress * 1.5 }}
                 >
@@ -181,7 +178,7 @@ const ScrollExpandHero = ({
               </div>
 
               {/* Title text splits apart */}
-              <div className="flex flex-col items-center justify-center gap-2 w-full relative z-10 mix-blend-difference">
+              <div className="flex flex-col items-center justify-center gap-2 w-full relative z-10 mix-blend-difference bg-black/80 z-60">
                 <motion.h1
                   className="font-display text-5xl md:text-7xl lg:text-8xl xl:text-9xl font-light text-ivory leading-none text-center"
                   style={{ transform: `translateX(-${tx}vw)` }}
