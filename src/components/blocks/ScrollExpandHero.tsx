@@ -11,7 +11,7 @@ import { motion } from 'framer-motion';
 
 interface ScrollExpandMediaProps {
   mediaSrc: string;
-  bgImageSrc: string;
+  bgImageSrc?: string;
   title?: string;
   subtitle?: string;
   scrollToExpand?: string;
@@ -20,7 +20,6 @@ interface ScrollExpandMediaProps {
 
 const ScrollExpandHero = ({
   mediaSrc,
-  bgImageSrc,
   title,
   subtitle,
   scrollToExpand = 'Scroll to explore',
@@ -104,26 +103,32 @@ const ScrollExpandHero = ({
     <div className="overflow-x-hidden">
       <section className="relative flex flex-col items-center justify-start min-h-[100dvh]">
         <div className="relative w-full flex flex-col items-center min-h-[100dvh]">
-          {/* BG image fades out as media expands */}
+
+          {/* Cloudinary BG video — fades out as hero image expands */}
           <motion.div
             className="absolute inset-0 z-0 h-full"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 - scrollProgress }}
             transition={{ duration: 0.1 }}
           >
-            <Image
-              src={bgImageSrc}
-              alt="Background"
-              fill
-              className="object-cover object-center"
-              priority
-            />
+            <video
+              autoPlay
+              muted
+              loop
+              playsInline
+              className="absolute inset-0 w-full h-full object-cover"
+            >
+              <source
+                src="https://res.cloudinary.com/def28zwct/video/upload/v1780152596/4_6021571873005898776_ii6ziv.mp4"
+                type="video/mp4"
+              />
+            </video>
             <div className="absolute inset-0 bg-gradient-to-b from-ink/60 via-ink/30 to-ink" />
           </motion.div>
 
           <div className="container mx-auto flex flex-col items-center justify-start relative z-10">
             <div className="flex flex-col items-center justify-center w-full h-[100dvh] relative">
-              {/* Expanding media */}
+              {/* Expanding foreground image */}
               <div
                 className="absolute z-0 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-2xl overflow-hidden"
                 style={{
@@ -147,7 +152,6 @@ const ScrollExpandHero = ({
                   animate={{ opacity: 0.6 - scrollProgress * 0.55 }}
                   transition={{ duration: 0.2 }}
                 />
-                {/* Gold vignette border at full expansion */}
                 <motion.div
                   className="absolute inset-0 rounded-xl"
                   style={{
